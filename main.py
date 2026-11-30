@@ -8,7 +8,6 @@ from logging.handlers import RotatingFileHandler
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger('main_logger')
 
-# Improved rotating log handler configuration (max 5 files each up to 1MB)
 handler = RotatingFileHandler(
     'app.log',
     maxBytes=1024*1024,
@@ -16,7 +15,7 @@ handler = RotatingFileHandler(
     encoding='utf-8',
     delay=True
 )
-handler.setLevel(logging.INFO)  # Only keep messages of INFO level or higher
+handler.setLevel(logging.INFO)
 handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
 logger.addHandler(handler)
 
@@ -26,17 +25,18 @@ ANTROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
+logger.info(f"Environment variables loaded: ANTHROPIC_API_KEY found={ANTROPIC_API_KEY is not None}, TELEGRAM_BOT_TOKEN found={TELEGRAM_BOT_TOKEN is not None}")
+
 client = Anthropic(api_key=ANTROPIC_API_KEY)
 
 def rewrite_news_for_customers(professional_text: str) -> str:
     logger.info("Sending text for analysis to AI...")
-    # This is the system prompt that guides the AI's response
     system_prompt = """You are an assistant for a insurance broker. 
     Summarize complex insurance news for private customers in 2-3 simple sentences. 
     Use emojis and a friendly tone."""
 
     try:
-        logger.debug(f"Using AI model: {client.model}")  # Check model version for consistency
+        logger.debug(f"Using AI model: {client.model}")
         response = client.messages.create(
             model="claude-3-haiku-20240307",
             max_tokens=300,
@@ -56,10 +56,8 @@ def send_to_telegram(message_text: str):
     if not TELEGRAM_BOT_TOKEN:
         logger.error("Missing Telegram bot token!")
         return
-    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"  # Official Telegram Bot API URL
-    # This URL is used to send messages to the specified chat ID via Telegram Bot API (https://core.telegram.org/bots/api)
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {"chat_id": TELEGRAM_CHAT_ID, "text": message_text, "parse_mode": "Markdown"}
-    # The payload contains the necessary information to deliver the message
 
     try:
         response = requests.post(url, json=payload)
