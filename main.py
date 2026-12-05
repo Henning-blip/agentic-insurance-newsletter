@@ -64,7 +64,7 @@ def send_to_telegram(message_text: str):
         response.raise_for_status()
         logger.info("Successfully sent to Telegram!")
     except Exception as e:
-        logger.error(f"Telegram error: {e}")
+        logger.error(f"Telegram error: {e} (Status Code: {getattr(response, 'status_code', None)}, Response: {response.text})")
 
 if __name__ == "__main__":
     dummy_text = "BGH-Ruling (Case IV ZR 123/25): Judges rule in favor of insurance policyholders in cases of gross negligence in building insurance."
