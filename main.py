@@ -16,7 +16,8 @@ handler = RotatingFileHandler(
     delay=True
 )
 handler.setLevel(logging.INFO)
-handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
+handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))  # Forcing formatter to ensure consistent format despite basicConfig
+
 logger.addHandler(handler)
 
 load_dotenv(find_dotenv())
