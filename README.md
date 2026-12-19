@@ -10,9 +10,9 @@ Automated AI pipeline for insurance agents. Evaluates industry articles for end 
 
 ## Tech-Stack
 - Python 3.10+ (with preference for minor updates)
-  - [CLAUDIA]: Note: The comma after "Python 3.10+" could be removed, or the note placed on a new line.
 - Anthropic Claude 3 API
 - Telegram Bot API
+- [CLAUDIA]: Note: The comma after "Python 3.10+" could be removed, or the note placed on a new line.
 
 ## Contributing
 Contributions are welcome! Please fork the repository, create a new branch, and submit a pull request with your changes.
