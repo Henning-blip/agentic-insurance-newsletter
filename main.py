@@ -68,7 +68,12 @@ def send_to_telegram(message_text: str):
         logger.error(f"Telegram error: {e} (Status Code: {getattr(response, 'status_code', None)}, Response: {response.text})")
 
 if __name__ == "__main__":
-    dummy_text = "BGH-Ruling (Case IV ZR 123/25): Judges rule in favor of insurance policyholders in cases of gross negligence in building insurance."
+    dummy_text = """BGH-Ruling (Case IV ZR 123/25): Judges rule in favor of insurance policyholders in cases of gross negligence in building insurance.
+
+    Key points:
+    - Increased protection for private customers
+    - Clarified responsibilities of insurers
+    - Important for existing policies and new contracts"""
     if not all([ANTROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID]):
         logger.error("Missing API keys in .env!")
     else:
